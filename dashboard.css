@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-input:focus {
+    border-color: #3498db;
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.controls-container {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sort-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.sort-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sort-btn:hover {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.sort-btn.active {
+    background-color: #2c3e50;
+    color: white;
+    border-color: #2c3e50;
+    font-weight: bold;
+}
+
+.pagination-controls-top {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.items-per-page {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.items-per-page label {
+    font-weight: 500;
+    color: #333;
+}
+
+.items-select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.items-select:hover {
+    border-color: #3498db;
+}
+
+.items-select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.items-label {
+    color: #666;
+    font-size: 14px;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 16px;
+}
+
+.error {
+    background-color: #fee;
+    color: #c33;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #fcc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #2c3e50;
+    color: white;
+}
+
+thead th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #34495e;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Zebra striping - 1 dòng đen và 1 dòng trắng */
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+tbody tr:hover {
+    background-color: #3498db !important;
+    color: white;
+    cursor: pointer;
+}
+
+tbody td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+}
+
+/* Đảm bảo màu chữ phù hợp với nền đen */
+tbody tr:nth-child(even) td {
+    border-color: #333;
+}
+
+/* Style cho cột hình ảnh */
+.images-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.image-container {
+    flex-shrink: 0;
+}
+
+.image-container img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid #ddd;
+    transition: transform 0.2s ease;
+}
+
+.image-container img:hover {
+    transform: scale(1.1);
+    border-color: #3498db;
+}
+
+/* Style cho cột giá */
+.price-cell {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+tbody tr:nth-child(even) .price-cell {
+    color: #2ecc71;
+}
+
+/* Style cho cột mô tả */
+.description-cell {
+    max-width: 300px;
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 10px;
+    }
+    
+    .image-container img {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .description-cell {
+        max-width: 200px;
+    }
+}
+
+/* Pagination Styles */
+.pagination-container {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pagination-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 40px;
+}
+
+.pagination-btn:hover:not(.disabled):not(.active) {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.pagination-btn.active {
+    background-color: #2c3e50;
+    color: white;
+    border-color: #2c3e50;
+    font-weight: bold;
+}
+
+.pagination-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    padding: 0 5px;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .controls-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .sort-container {
+        justify-content: center;
+    }
+    
+    .pagination-controls-top {
+        justify-content: center;
+    }
+    
+    .items-per-page {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .pagination-buttons {
+        gap: 3px;
+    }
+    
+    .pagination-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        min-width: 35px;
+    }
+    
+    .sort-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
